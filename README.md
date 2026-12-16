@@ -21,10 +21,10 @@ python3 -m http.server -d site 8000
 To refresh the GitHub activity graph locally (Node 22):
 
 ```sh
-GITHUB_TOKEN="$(gh auth token)" node scripts/contributions.mjs
+node scripts/contributions.mjs
 ```
 
-Without `GITHUB_TOKEN`, or if the GitHub API call fails, the script leaves the page unchanged.
+The script reads the public contribution calendar from the GitHub profile, so it needs no token. If the calendar can't be fetched or parsed, it leaves the page unchanged.
 
 ## Deployment
 
@@ -32,4 +32,3 @@ Cloudflare Pages builds every push to `master` with:
 
 - Build command: `node scripts/contributions.mjs`
 - Build output directory: `site`
-- Environment variable: `GITHUB_TOKEN`, a fine-grained token with no repository access
