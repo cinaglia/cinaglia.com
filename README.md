@@ -1,35 +1,35 @@
 <h2>
-  <img alt="Victor Cinaglia" src="https://www.cinaglia.com/icons/icon-48x48.png" width="14" />
+  <img alt="Victor Cinaglia" src="https://www.cinaglia.com/favicon.svg" width="14" />
   <span>cinaglia.com</span>
 </h2>
 
-This is the V2 version of my [personal website](https://cinaglia.com). It is almost identical to the [previous version](https://github.com/cinaglia/cinaglia.com/tree/V1), the difference being that this was built using [Gatsby](https://www.gatsbyjs.org/) and is deployed on [Cloudflare Pages](https://pages.cloudflare.com/).
+Source for my [personal website](https://www.cinaglia.com). It is a single static HTML page with no dependencies, deployed on [Cloudflare Pages](https://pages.cloudflare.com/).
 
-## Quick Start
+## Layout
 
-1. Install the Gatsby CLI globally.
+- `site/` is what gets published: `index.html`, the favicon, and the bundled Raleway font (with its license, `fonts/OFL.txt`).
+- `scripts/contributions.mjs` renders the GitHub activity graph into `site/index.html`, between the `contributions:start` and `contributions:end` markers.
 
-```sh
-yarn global add gatsby-cli
-```
+## Development
 
-2. Clone the repository.
-
-```sh
-git clone https://github.com/cinaglia/cinaglia.com.git
-cd cinaglia.com
-```
-
-3. Install the project's dependencies.
+Serve the `site/` directory with any static file server:
 
 ```sh
-yarn install
+python3 -m http.server -d site 8000
 ```
 
-4. Run the app in development.
+To refresh the GitHub activity graph locally (Node 22):
 
 ```sh
-gatsby develop
+GITHUB_TOKEN="$(gh auth token)" node scripts/contributions.mjs
 ```
 
-5. Start coding! The site should now be running on `http://localhost:8000`.
+Without `GITHUB_TOKEN`, or if the GitHub API call fails, the script leaves the page unchanged.
+
+## Deployment
+
+Cloudflare Pages builds every push to `master` with:
+
+- Build command: `node scripts/contributions.mjs`
+- Build output directory: `site`
+- Environment variable: `GITHUB_TOKEN`, a fine-grained token with no repository access
