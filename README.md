@@ -7,7 +7,8 @@ Source for my [personal website](https://www.cinaglia.com). It is a single stati
 
 ## Layout
 
-- `site/` is what gets published: `index.html`, the favicon, and the bundled Raleway font (with its license, `fonts/OFL.txt`).
+- `site/` is what gets published: `index.html`, the favicon, the bundled Raleway font (with its license, `fonts/OFL.txt`), `card.txt` and `.well-known/security.txt`. Renew the `Expires` date in `security.txt` before it passes.
+- `functions/index.js` is a Cloudflare Pages Function that serves `card.txt` instead of the page to command-line clients, so `curl -L cinaglia.com` prints a text card.
 - `scripts/contributions.mjs` renders the GitHub activity graph into `site/index.html`, between the `contributions:start` and `contributions:end` markers.
 
 ## Development
