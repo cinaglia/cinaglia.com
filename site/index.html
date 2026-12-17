@@ -239,6 +239,29 @@
       .contributions { display: block; }
       .contributions label { display: inline-block; margin: 0 12px 8px 0; }
     }
+
+    @media print {
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --fg: #000;
+        --muted: #333;
+        --faint: #555;
+        --rule: #ccc;
+      }
+      @page { margin: 16mm; }
+      body { font-size: 10.5pt; line-height: 1.45; }
+      main { width: auto; max-width: none; padding: 0; }
+      a, a:visited { color: var(--fg); text-decoration: none; }
+      .summary { font-size: 1rem; margin-top: 16px; }
+      h2 { margin: 20px 0 10px; padding-top: 12px; break-after: avoid; }
+      .grid { gap: 10px 28px; }
+      .grid li, .work li, .toolbox dt, .toolbox dd { break-inside: avoid; }
+      .work li { margin-bottom: 8px; }
+      .github-activity, .contributions { display: none; }
+      footer { margin-top: 20px; padding-top: 10px; }
+      footer a[href^="http"]::after { content: " " attr(href); color: var(--muted); }
+    }
   </style>
 </head>
 <body>
@@ -299,7 +322,7 @@
     </li>
   </ul>
 
-  <h2>GitHub activity</h2>
+  <h2 class="github-activity">GitHub activity</h2>
   <!-- contributions:start -->
 <div class="contributions">
 <input type="radio" name="contributions-year" id="contributions-2026" class="visually-hidden" checked />

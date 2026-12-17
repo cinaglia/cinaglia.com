@@ -1,0 +1,6 @@
+# Security issues with this website.
+# For Grafana Labs products, see https://grafana.com/legal/report-a-security-issue/
+Contact: mailto:victor@cinaglia.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.cinaglia.com/.well-known/security.txt
