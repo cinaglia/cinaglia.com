@@ -2,8 +2,8 @@
   VICTOR CINAGLIA
   Principal Software Engineer on the IAM team at Grafana Labs
 
-  Distributed systems, identity and access, security,
-  reliability and observability.
+  20 years building software. Identity and access these days,
+  reliability and observability always.
 
   Web       https://www.cinaglia.com
   GitHub    https://github.com/cinaglia
